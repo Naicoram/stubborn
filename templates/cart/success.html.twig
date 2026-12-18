@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stubborn - Commande confirmée{% endblock %}
+
+{% block body %}
+    <section class="auth-box wide">
+        <h1>Merci pour votre commande !</h1>
+        <p>Commande n° {{ order.id }} - {{ order.total|number_format(2, ',', ' ') }} € payés.</p>
+        <ul>
+            {% for item in order.items %}
+                <li>{{ item.productName }} (taille {{ item.size }}) x{{ item.quantity }}</li>
+            {% endfor %}
+        </ul>
+        <p>Livraison à : {{ app.user.deliveryAddress }}</p>
+        <a class="btn btn-primary" href="{{ path('products') }}">Continuer mes achats</a>
+    </section>
+{% endblock %}

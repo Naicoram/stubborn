@@ -1,0 +1,53 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stubborn - Back-Office{% endblock %}
+
+{% block header_center %}<h1 class="admin-title">Back-Office</h1>{% endblock %}
+
+{% block nav %}
+    <a href="{{ path('products') }}">Boutique</a>
+    <a href="{{ path('logout') }}">Se déconnecter</a>
+{% endblock %}
+
+{% block body %}
+    <section class="admin">
+        {# Formulaire d'ajout #}
+        <form class="admin-row admin-add" method="post" action="{{ path('admin_add') }}" enctype="multipart/form-data">
+            <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+            <div class="admin-fields">
+                <label>Image <input type="file" name="image" accept="image/*" required></label>
+                <label>Nom <input type="text" name="name" required></label>
+                <label>Prix <input type="text" name="price" inputmode="decimal" required></label>
+                {% for size in sizes %}
+                    <label>Stock {{ size }} <input type="number" name="stock[{{ size }}]" min="0" value="2" required></label>
+                {% endfor %}
+                <label class="check"><input type="checkbox" name="featured" value="1"> Mis en avant</label>
+            </div>
+            <div class="admin-buttons">
+                <button class="btn" type="submit">Ajouter</button>
+            </div>
+        </form>
+
+        {# Un formulaire par sweat-shirt #}
+        {% for product in products %}
+            <form class="admin-row" method="post" action="{{ path('admin_update', {id: product.id}) }}" enctype="multipart/form-data">
+                <input type="hidden" name="_token" value="{{ csrf_token('admin') }}">
+                <img src="{{ asset('images/' ~ product.image) }}" alt="{{ product.name }}">
+                <div class="admin-fields">
+                    <label>Image <input type="file" name="image" accept="image/*"></label>
+                    <label>Nom <input type="text" name="name" value="{{ product.name }}" required></label>
+                    <label>Prix <input type="text" name="price" inputmode="decimal" value="{{ product.price|number_format(2, '.', '') }}" required></label>
+                    {% for size in sizes %}
+                        <label>Stock {{ size }} <input type="number" name="stock[{{ size }}]" min="0" value="{{ product.stockFor(size) }}" required></label>
+                    {% endfor %}
+                    <label class="check"><input type="checkbox" name="featured" value="1" {{ product.featured ? 'checked' }}> Mis en avant</label>
+                </div>
+                <div class="admin-buttons">
+                    <button class="btn" type="submit" formaction="{{ path('admin_delete', {id: product.id}) }}" formnovalidate
+                            onclick="return confirm('Supprimer « {{ product.name|e('js') }} » ?')">Supprimer</button>
+                    <button class="btn" type="submit">Modifier</button>
+                </div>
+            </form>
+        {% endfor %}
+    </section>
+{% endblock %}

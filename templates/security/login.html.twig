@@ -1,0 +1,30 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stubborn - Se connecter{% endblock %}
+
+{% block body %}
+    <section class="auth-box">
+        <h1>Se connecter</h1>
+
+        {% if error %}
+            <div class="flash flash-error">{{ error.messageKey|trans(error.messageData, 'security') }}</div>
+        {% endif %}
+
+        <form method="post">
+            <label for="name">Nom utilisateur :</label>
+            <input type="text" id="name" name="name" value="{{ last_name }}" autocomplete="username" required autofocus>
+
+            <label for="password">Mot de passe :</label>
+            <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+            <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+            <button class="btn btn-primary" type="submit">Se Connecter</button>
+        </form>
+
+        <p><a href="mailto:stubborn@blabla.com?subject=Mot%20de%20passe%20oublié">Mot de passe oublié</a></p>
+        <hr>
+        <p>Pas encore inscrit ?</p>
+        <a class="btn btn-primary" href="{{ path('register') }}">Créer un compte</a>
+        <p><a href="{{ path('home') }}" class="back-link">Retour à l'accueil</a></p>
+    </section>
+{% endblock %}

@@ -1,0 +1,12 @@
+<article class="card">
+    <img src="{{ asset('images/' ~ product.image) }}" alt="{{ product.name }}">
+    <div class="card-info">
+        <div>
+            <div class="card-name">{{ product.name }}</div>
+            <div class="card-price">{{ product.price|number_format(2, ',', ' ') }} €</div>
+        </div>
+        {% if is_granted('ROLE_USER') %}
+            <a class="btn" href="{{ path('product_show', {id: product.id}) }}">Voir</a>
+        {% endif %}
+    </div>
+</article>

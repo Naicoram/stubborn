@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stubborn - Boutique{% endblock %}
+
+{% block body %}
+    <div class="shop-layout">
+        <aside class="filter">
+            <a href="{{ path('home') }}" class="back-link">Retour à l'accueil</a>
+            <form method="get" action="{{ path('products') }}">
+                <label for="range">Fourchette de prix</label>
+                <select id="range" name="range" size="4" onchange="this.form.submit()">
+                    <option value="" {{ range == '' ? 'selected' }}>Tous les prix</option>
+                    <option value="10-29" {{ range == '10-29' ? 'selected' }}>10 à 29 €</option>
+                    <option value="29-35" {{ range == '29-35' ? 'selected' }}>29 à 35 €</option>
+                    <option value="35-50" {{ range == '35-50' ? 'selected' }}>35 à 50 €</option>
+                </select>
+                <noscript><button class="btn" type="submit">Filtrer</button></noscript>
+            </form>
+        </aside>
+
+        <section class="grid grid-3">
+            {% for product in products %}
+                {% include 'shop/_card.html.twig' %}
+            {% else %}
+                <p>Aucun sweat-shirt dans cette fourchette de prix.</p>
+            {% endfor %}
+        </section>
+    </div>
+{% endblock %}

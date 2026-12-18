@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Stubborn{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+</head>
+<body>
+{% set route = app.request.attributes.get('_route') %}
+<header class="site-header">
+    <a href="{{ path('home') }}" class="brand">
+        <img src="{{ asset('images/Logo.png') }}" alt="Stubborn">
+        <span class="slogan">Don't compromise on your look</span>
+    </a>
+    {% block header_center %}{% endblock %}
+    <nav class="main-nav">
+        {% block nav %}
+            <a href="{{ path('home') }}" class="{{ route == 'home' ? 'active' }}">Accueil</a>
+            {% if is_granted('ROLE_USER') %}
+                <a href="{{ path('products') }}" class="{{ route in ['products', 'product_show'] ? 'active' }}">Boutique</a>
+                <a href="{{ path('cart') }}" class="{{ route == 'cart' ? 'active' }}">Panier</a>
+                {% if is_granted('ROLE_ADMIN') %}
+                    <a href="{{ path('admin') }}">Back-office</a>
+                {% endif %}
+                <a href="{{ path('logout') }}">Se déconnecter</a>
+            {% else %}
+                <a href="{{ path('register') }}" class="{{ route == 'register' ? 'active' }}">S'inscrire</a>
+                <a href="{{ path('login') }}" class="{{ route == 'login' ? 'active' }}">Se connecter</a>
+            {% endif %}
+        {% endblock %}
+    </nav>
+</header>
+
+<main>
+    {% for type, messages in app.flashes %}
+        {% for message in messages %}
+            <div class="flash flash-{{ type }}">{{ message }}</div>
+        {% endfor %}
+    {% endfor %}
+    {% block body %}{% endblock %}
+</main>
+
+<footer class="site-footer">
+    <strong>Stubborn</strong> - Piccadilly Circus, London W1J 0DA, Royaume-Uni -
+    <a href="mailto:stubborn@blabla.com">stubborn@blabla.com</a>
+</footer>
+</body>
+</html>

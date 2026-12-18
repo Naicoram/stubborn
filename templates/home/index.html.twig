@@ -1,0 +1,22 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Stubborn - Accueil{% endblock %}
+
+{% block body %}
+    <section class="intro">
+        <h1>Stubborn</h1>
+        <p>
+            Stubborn est une marque de sweat-shirts née à Londres. Coupes franches, couleurs
+            affirmées, matières qui durent : chaque pièce est pensée pour ceux qui ne
+            transigent pas sur leur style.
+        </p>
+    </section>
+
+    <section class="grid grid-3">
+        {% for product in featured %}
+            {% include 'shop/_card.html.twig' %}
+        {% else %}
+            <p>Aucun sweat-shirt n'est mis en avant pour le moment.</p>
+        {% endfor %}
+    </section>
+{% endblock %}
